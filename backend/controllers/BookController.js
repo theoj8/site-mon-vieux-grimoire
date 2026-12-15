@@ -14,5 +14,12 @@ exports.getOneBook = (req, res) => {
       }
       return res.status(200).json(book);
     })
-    .catch((error) => res.status(500).json({ error }));
+    .catch((error) => {
+      if (error.name === 'CastError') {
+        return res
+          .status(400)
+          .json({ message: 'Identifiant de livre invalide' });
+      }
+      return res.status(500).json({ error });
+    });
 };

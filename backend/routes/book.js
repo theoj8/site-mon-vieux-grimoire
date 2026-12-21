@@ -1,10 +1,13 @@
 const express = require('express');
-const auth = require('../middlewares/authMiddleware.js');
 
 const router = express.Router();
+const auth = require('../middlewares/authMiddleware.js');
+const multer = require('../middlewares/multer-config.js');
+const optimizeImage = require('../middlewares/sharp-config.js');
 const bookCtrl = require('../controllers/BookController');
 
 router.get('/', bookCtrl.getAllBooks);
 router.get('/:id', bookCtrl.getOneBook);
+router.post('/', auth, multer, optimizeImage, bookCtrl.createBook);
 
 module.exports = router;

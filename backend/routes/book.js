@@ -10,5 +10,6 @@ router.get('/', bookCtrl.getAllBooks);
 router.get('/:id', bookCtrl.getOneBook);
 router.post('/', auth, multer, optimizeImage, bookCtrl.createBook);
 router.delete('/:id', auth, bookCtrl.deleteBook),
+router.put('/:id', auth, multer, optimizeImage, bookCtrl.modifyBook);
 
 module.exports = router;

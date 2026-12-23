@@ -1,6 +1,4 @@
 const Book = require('../models/Book');
-const { isValidBookId } = require('../utilities/bookUtils');
-const Book = require('../models/Book');
 const { isValidBookId, deleteImage } = require('../utilities/bookUtils');
 
 exports.getAllBooks = (_req, res) => {

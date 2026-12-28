@@ -28,6 +28,8 @@ exports.createBook = (req, res) => {
   const bookObject = JSON.parse(req.body.book);
   delete bookObject._id;
   delete bookObject.userId;
+  delete bookObject.ratings;
+  delete bookObject.averageRating;
   const book = new Book({
     ...bookObject,
     userId: req.auth.userId,
@@ -36,7 +38,7 @@ exports.createBook = (req, res) => {
     averageRating: 0,
   });
   book.save()
-    .then(() => res.status(201).json({ message: 'Livre enregistré.' })) //
+    .then(() => res.status(201).json({ message: 'Livre enregistré.' }))
     .catch((error) => res.status(400).json({ error }));
 };
 
